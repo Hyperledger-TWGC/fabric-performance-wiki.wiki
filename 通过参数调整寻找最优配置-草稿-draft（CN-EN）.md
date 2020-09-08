@@ -51,3 +51,4 @@ minifabric which base on ansible able to deploy fabric via docker. so we don't s
 # 联系方式 Contract
 姓名/邮箱 Name/Mail
 Sam/yy19902439@126.com 
+limingxuan/limingxuan2@iie.ac.cn
