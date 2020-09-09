@@ -25,8 +25,26 @@ PreferredMaxBytes:
 [shell](https://github.com/SamYuan1990/minifabric/blob/ToolSample/ci.sh)
 
 # 步骤
-1. 脚本 shell script
-2. 使用 config
+```
+#deploy your fabric network by minifab
+./minifab up
+#start stupid for performance testing
+docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
+#clean up network by minifab
+./minifab cleanup
+
+#cool down
+sleep 10
+
+#replace minifab config
+rm spec.yaml
+mv spec2.yaml spec.yaml
+#deploy your fabric network by minifab for another trun
+./minifab up
+#start stupid for performance testing
+docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
+./minifab cleanup
+```
 
 # 细节 tips/details
 1. 多机器部署 deploy my fabric network on multiple machine
@@ -37,12 +55,11 @@ PreferredMaxBytes:
 baas support?
 minifabric which base on ansible able to deploy fabric via docker. so we don't supports baas so far.
 
-# 联系方式 Contract
-姓名/邮箱 Name/Mail
-
-Sam/yy19902439@126.com 
-
-limingxuan/limingxuan2@iie.ac.cn
+# 联系方式
+|  Name   | Mail  |
+|  ----  | ----  |
+| Sam  | yy19902439@126.com  |
+| limingxuan  | limingxuan2@iie.ac.cn |
 
 --- 
 
@@ -70,3 +87,24 @@ PreferredMaxBytes:
 
 [shell](https://github.com/SamYuan1990/minifabric/blob/ToolSample/ci.sh)
 
+# Steps
+```
+#deploy your fabric network by minifab
+./minifab up
+#start stupid for performance testing
+docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
+#clean up network by minifab
+./minifab cleanup
+
+#cool down
+sleep 10
+
+#replace minifab config
+rm spec.yaml
+mv spec2.yaml spec.yaml
+#deploy your fabric network by minifab for another trun
+./minifab up
+#start stupid for performance testing
+docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
+./minifab cleanup
+```
