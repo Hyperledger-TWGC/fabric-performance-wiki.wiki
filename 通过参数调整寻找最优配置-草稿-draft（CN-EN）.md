@@ -47,7 +47,7 @@ docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
 ```
 
 # 细节 tips/details
-1. 多机器部署 deploy my fabric network on multiple machine
+1. 多机器部署(目前是手动部署，后续更新自动化部署方案) deploy my fabric network on multiple machine
 ``` 
 0. ubuntu系统最好是18.04以上的.
 1. mkdir -p ~/mywork && cd ~/mywork && curl -o minifab -sL https://tinyurl.com/twrt8zv && chmod +x minifab
@@ -94,8 +94,14 @@ docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
 13. minifab install  -n simple -l go(go是链码语言)（两台都要安装）
 14. minifab instantiate（任意一台实例化就行，其他的query一下，链码就起来了）
 15. minifab invoke -p '"query","a"'
-
+```
 2. 自定义合约 customer chaincode
+```
+1.将chaincode放在需要安装的机器上的var/chaincode/{chaincodename}/go(node/java)/{chaincode代码}。
+2.在所有需要安装的链码的机器上运行 minifab install  -n {chaincodename} -l go (go是链码语言)
+3. minifab instantiate -p ''（任意一台实例化就行，其他的query一下，链码就起来了, ''中可以填写实例化参数）
+4. minifab invoke -p ''（''中可以填写实例化参数）
+```
 3. 监控 monitoring
 
 # FAQ
