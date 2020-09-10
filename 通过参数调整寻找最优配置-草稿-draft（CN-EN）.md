@@ -48,6 +48,52 @@ docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
 
 # 细节 tips/details
 1. 多机器部署 deploy my fabric network on multiple machine
+ 0. ubuntu系统最好是18.04以上的.
+ 1. mkdir -p ~/mywork && cd ~/mywork && curl -o minifab -sL https://tinyurl.com/twrt8zv && chmod +x minifab
+ 2. sudo cp minifab /usr/bin/
+ 3. spec.yaml(在orderer和org0的主机上创建spec.yaml文件)
+        fabric:
+        orderers:
+        - "orderer.example.com"
+        peers: 
+        - "peer1.org0.example.com"
+        - "peer2.org0.example.com"
+        settings:
+            peer:
+            FABRIC_LOGGING_SPEC: INFO
+            orderer:
+            FABRIC_LOGGING_SPEC: INFO
+4. spec.yaml(在orderer和org0的主机上创建spec.yaml文件)
+        fabric:
+        peers: 
+        - "peer1.org1.example.com"
+        - "peer2.org1.example.com"
+        settings:
+            peer:
+            FABRIC_LOGGING_SPEC: INFO
+5. minifab up -e true -i 1.4.8（在org1的主机上）
+6. minifab netup -e true -i 1.4.8 -o org1.example.com (在orderer和org0的主机上)
+7. minifab channelquery(在orderer和org0的主机上)
+8. minifab profilegen(在orderer和org0的主机上)
+9. scp /vars/progiles/endpoints.yaml hostname@ip:/home/xxxx/mywork/vars(在orderer和org0的主机上)
+10. minifab nodeimport(在org1的主机上)
+11. 拷贝JoinRequest_org1-example-com.json中的信息到第一个主机中的/vars/mychannel_config.json上，在
+{
+  "channel_group": {
+    "groups": {
+      "Application": {
+        "groups": 后面填写，跟org0的对应即可，并且json的数据格式没有yaml要求高
+       
+同时将下面位置的version改成2
+        "version": "2"
+      },
+      "Orderer": {
+12. minifab channelsign,channelupdate(在orderer和org0的主机上)
+13. minifab join -c mychannel
+13. minifab install  -n simple -l go(go是链码语言)（两台都要安装）
+14. minifab instantiate（任意一台实例化就行，其他的query一下，链码就起来了）
+15. minifab invoke -p '"query","a"'
+
 2. 自定义合约 customer chaincode
 3. 监控 monitoring
 
