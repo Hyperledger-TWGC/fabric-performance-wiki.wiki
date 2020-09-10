@@ -48,10 +48,11 @@ docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
 
 # 细节 tips/details
 1. 多机器部署 deploy my fabric network on multiple machine
- 0. ubuntu系统最好是18.04以上的.
- 1. mkdir -p ~/mywork && cd ~/mywork && curl -o minifab -sL https://tinyurl.com/twrt8zv && chmod +x minifab
- 2. sudo cp minifab /usr/bin/
- 3. spec.yaml(在orderer和org0的主机上创建spec.yaml文件)
+``` 
+0. ubuntu系统最好是18.04以上的.
+1. mkdir -p ~/mywork && cd ~/mywork && curl -o minifab -sL https://tinyurl.com/twrt8zv && chmod +x minifab
+2. sudo cp minifab /usr/bin/
+3. spec.yaml(在orderer和org0的主机上创建spec.yaml文件)
         fabric:
         orderers:
         - "orderer.example.com"
