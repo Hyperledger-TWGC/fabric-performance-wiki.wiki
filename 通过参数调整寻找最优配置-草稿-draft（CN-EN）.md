@@ -73,6 +73,8 @@ docker build -t hfrd/minifab:latest .
 git clone https://github.com/SamYuan1990/stupid.git && cd stupid && git checkout docker
 docker build -t stupid:latest . && cd ..
 
+echo -e "Chaincode\t|BatchTimeout\t|MaxMessageCount\t|AbsoluteMaxBytes\t|PreferredMaxBytes\t|TPS\t|\n" >> rs.out
+chaincode=sample
 for BatchTimeout in 2 3
 do
     for MaxMessageCount in 10
@@ -82,11 +84,14 @@ do
             for PreferredMaxBytes in 512
             do
             #Prepare config for gensis block
-            ./prepareConfig.sh $BatchTimeout $MaxMessageCount $AbsoluteMaxBytes $PreferredMaxBytes
+            ./prepareConfig.sh $BatchTimeout $MaxMessageCount $AbsoluteMaxBytes $PreferredMaxBytes -n $chaincode
             #deploy your fabric network by minifab
             ./minifab up
             #start stupid for performance testing
             docker run --name stupid --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
+            #echo "libgcc-4.8.5-4.h5.x86_64.rpm" | grep -Eo "[0-9]+\.[0-9]+.*x86_64"
+            export tps=$(docker logs stupid --tail 1| cut -d ":" -f 4)
+            echo -e "$chaincode\t|$BatchTimeout\t|$MaxMessageCount\t|$AbsoluteMaxBytes\t|$PreferredMaxBytes\t|$tps\t|\n" >> rs.out
             #clean up network by minifab
             ./minifab cleanup
             #cool down
@@ -95,6 +100,16 @@ do
         done
     done
 done
+cat rs.out
+```
+output sample:
+```
+cat rs.out
+Chaincode	|BatchTimeout	|MaxMessageCount	|AbsoluteMaxBytes	|PreferredMaxBytes	|TPS	|
+
+sample	|2	|10	|99	|512	| 152.108578	|
+
+sample	|3	|10	|99	|512	| 143.474973	|
 ```
 
 # 细节 tips/details
@@ -251,6 +266,8 @@ docker build -t hfrd/minifab:latest .
 git clone https://github.com/SamYuan1990/stupid.git && cd stupid && git checkout docker
 docker build -t stupid:latest . && cd ..
 
+echo -e "Chaincode\t|BatchTimeout\t|MaxMessageCount\t|AbsoluteMaxBytes\t|PreferredMaxBytes\t|TPS\t|\n" >> rs.out
+chaincode=sample
 for BatchTimeout in 2 3
 do
     for MaxMessageCount in 10
@@ -260,11 +277,14 @@ do
             for PreferredMaxBytes in 512
             do
             #Prepare config for gensis block
-            ./prepareConfig.sh $BatchTimeout $MaxMessageCount $AbsoluteMaxBytes $PreferredMaxBytes
+            ./prepareConfig.sh $BatchTimeout $MaxMessageCount $AbsoluteMaxBytes $PreferredMaxBytes -n $chaincode
             #deploy your fabric network by minifab
             ./minifab up
             #start stupid for performance testing
             docker run --name stupid --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
+            #echo "libgcc-4.8.5-4.h5.x86_64.rpm" | grep -Eo "[0-9]+\.[0-9]+.*x86_64"
+            export tps=$(docker logs stupid --tail 1| cut -d ":" -f 4)
+            echo -e "$chaincode\t|$BatchTimeout\t|$MaxMessageCount\t|$AbsoluteMaxBytes\t|$PreferredMaxBytes\t|$tps\t|\n" >> rs.out
             #clean up network by minifab
             ./minifab cleanup
             #cool down
@@ -273,4 +293,14 @@ do
         done
     done
 done
+cat rs.out
+```
+output sample:
+```
+cat rs.out
+Chaincode	|BatchTimeout	|MaxMessageCount	|AbsoluteMaxBytes	|PreferredMaxBytes	|TPS	|
+
+sample	|2	|10	|99	|512	| 152.108578	|
+
+sample	|3	|10	|99	|512	| 143.474973	|
 ```
