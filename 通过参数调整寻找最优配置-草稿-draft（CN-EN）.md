@@ -25,25 +25,76 @@ PreferredMaxBytes:
 [shell](https://github.com/SamYuan1990/minifabric/blob/ToolSample/ci.sh)
 
 # 步骤
+prepareConfig.sh:
 ```
-#deploy your fabric network by minifab
-./minifab up
-#start stupid for performance testing
-docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
-#clean up network by minifab
-./minifab cleanup
+#!/usr/bin/env bash
+set -ex
 
-#cool down
-sleep 10
+cat > spec.yaml << EOF
+fabric:
+  cas:
+  - "ca1.org0.example.com"
+  - "ca1.org1.example.com"
+  peers: 
+  - "peer1.org0.example.com"
+  - "peer2.org0.example.com"
+  - "peer1.org1.example.com"
+  - "peer2.org1.example.com"
+  orderers:
+  - "orderer1.example.com"
+  - "orderer2.example.com"
+  - "orderer3.example.com"
+  settings:
+    ca:
+      FABRIC_LOGGING_SPEC: INFO
+    peer:
+      FABRIC_LOGGING_SPEC: INFO
+    orderer:
+      FABRIC_LOGGING_SPEC: INFO
+  goproxy: "https://goproxy.cn,direct"
+  BatchTimeout: $1s
+  MaxMessageCount: $2
+  AbsoluteMaxBytes: $3 MB
+  PreferredMaxBytes: $4 KB
+  ### use go proxy when default go proxy is restricted in some of the regions.
+  ### the default goproxy
+  # goproxy: "https://proxy.golang.org,direct"
+  ### the goproxy in China area
+  # goproxy: "https://goproxy.cn,direct"
+EOF
+```
+ci.sh
+```
+#!/usr/bin/env bash
+set -ex
 
-#replace minifab config
-rm spec.yaml
-mv spec2.yaml spec.yaml
-#deploy your fabric network by minifab for another trun
-./minifab up
-#start stupid for performance testing
-docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
-./minifab cleanup
+#build script if your needed, please build muanually
+docker build -t hfrd/minifab:latest .
+git clone https://github.com/SamYuan1990/stupid.git && cd stupid && git checkout docker
+docker build -t stupid:latest . && cd ..
+
+for BatchTimeout in 2 3
+do
+    for MaxMessageCount in 10
+    do
+        for AbsoluteMaxBytes in 99
+        do
+            for PreferredMaxBytes in 512
+            do
+            #Prepare config for gensis block
+            ./prepareConfig.sh $BatchTimeout $MaxMessageCount $AbsoluteMaxBytes $PreferredMaxBytes
+            #deploy your fabric network by minifab
+            ./minifab up
+            #start stupid for performance testing
+            docker run --name stupid --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
+            #clean up network by minifab
+            ./minifab cleanup
+            #cool down
+            sleep 10
+            done
+        done
+    done
+done
 ```
 
 # 细节 tips/details
@@ -152,23 +203,74 @@ PreferredMaxBytes:
 [shell](https://github.com/SamYuan1990/minifabric/blob/ToolSample/ci.sh)
 
 # Steps
+prepareConfig.sh:
 ```
-#deploy your fabric network by minifab
-./minifab up
-#start stupid for performance testing
-docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
-#clean up network by minifab
-./minifab cleanup
+#!/usr/bin/env bash
+set -ex
 
-#cool down
-sleep 10
+cat > spec.yaml << EOF
+fabric:
+  cas:
+  - "ca1.org0.example.com"
+  - "ca1.org1.example.com"
+  peers: 
+  - "peer1.org0.example.com"
+  - "peer2.org0.example.com"
+  - "peer1.org1.example.com"
+  - "peer2.org1.example.com"
+  orderers:
+  - "orderer1.example.com"
+  - "orderer2.example.com"
+  - "orderer3.example.com"
+  settings:
+    ca:
+      FABRIC_LOGGING_SPEC: INFO
+    peer:
+      FABRIC_LOGGING_SPEC: INFO
+    orderer:
+      FABRIC_LOGGING_SPEC: INFO
+  goproxy: "https://goproxy.cn,direct"
+  BatchTimeout: $1s
+  MaxMessageCount: $2
+  AbsoluteMaxBytes: $3 MB
+  PreferredMaxBytes: $4 KB
+  ### use go proxy when default go proxy is restricted in some of the regions.
+  ### the default goproxy
+  # goproxy: "https://proxy.golang.org,direct"
+  ### the goproxy in China area
+  # goproxy: "https://goproxy.cn,direct"
+EOF
+```
+ci.sh
+```
+#!/usr/bin/env bash
+set -ex
 
-#replace minifab config
-rm spec.yaml
-mv spec2.yaml spec.yaml
-#deploy your fabric network by minifab for another trun
-./minifab up
-#start stupid for performance testing
-docker run  --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
-./minifab cleanup
+#build script if your needed, please build muanually
+docker build -t hfrd/minifab:latest .
+git clone https://github.com/SamYuan1990/stupid.git && cd stupid && git checkout docker
+docker build -t stupid:latest . && cd ..
+
+for BatchTimeout in 2 3
+do
+    for MaxMessageCount in 10
+    do
+        for AbsoluteMaxBytes in 99
+        do
+            for PreferredMaxBytes in 512
+            do
+            #Prepare config for gensis block
+            ./prepareConfig.sh $BatchTimeout $MaxMessageCount $AbsoluteMaxBytes $PreferredMaxBytes
+            #deploy your fabric network by minifab
+            ./minifab up
+            #start stupid for performance testing
+            docker run --name stupid --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml 100
+            #clean up network by minifab
+            ./minifab cleanup
+            #cool down
+            sleep 10
+            done
+        done
+    done
+done
 ```
