@@ -18,9 +18,9 @@ PreferredMaxBytes:
 ```
 
 # 工具
-[minifabric](https://github.com/litong01/minifabric)
+Sam's [minifabric](https://github.com/SamYuan1990/minifabric/tree/ToolSample) fork
 
-[stupid](https://github.com/guoger/stupid)
+Sam's [stupid](https://github.com/SamYuan1990/stupid/tree/docker) fork
 
 [shell](https://github.com/SamYuan1990/minifabric/blob/ToolSample/ci.sh)
 
@@ -211,9 +211,9 @@ PreferredMaxBytes:
 - 1M
 ```
 # Tools
-[minifabric](https://github.com/litong01/minifabric)
+Sam's [minifabric](https://github.com/SamYuan1990/minifabric/tree/ToolSample) fork
 
-[stupid](https://github.com/guoger/stupid)
+Sam's [stupid](https://github.com/SamYuan1990/stupid/tree/docker) fork
 
 [shell](https://github.com/SamYuan1990/minifabric/blob/ToolSample/ci.sh)
 
