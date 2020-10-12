@@ -102,10 +102,10 @@ do
             ./prepareConfig.sh $BatchTimeout $MaxMessageCount $AbsoluteMaxBytes $PreferredMaxBytes -n $chaincode
             #deploy your fabric network by minifab
             ./minifab up
-            #start stupid for performance testing
-            docker run --name stupid --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml $txnumber
+            #start tape for performance testing
+            docker run --name tape --network minifab -v $PWD:/tmp  tape tape /tmp/config.yaml $txnumber
             #echo "libgcc-4.8.5-4.h5.x86_64.rpm" | grep -Eo "[0-9]+\.[0-9]+.*x86_64"
-            export tps=$(docker logs stupid --tail 1| cut -d ":" -f 4)
+            export tps=$(docker logs tape --tail 1| cut -d ":" -f 4)
             echo -e "$chaincode\t|$BatchTimeout\t|$MaxMessageCount\t|$AbsoluteMaxBytes\t|$PreferredMaxBytes\t|$tps\t|\n" >> rs.out
             #clean up network by minifab
             ./minifab cleanup
@@ -323,10 +323,10 @@ do
             ./prepareConfig.sh $BatchTimeout $MaxMessageCount $AbsoluteMaxBytes $PreferredMaxBytes -n $chaincode
             #deploy your fabric network by minifab
             ./minifab up
-            #start stupid for performance testing
-            docker run --name stupid --network minifab -v $PWD:/tmp  stupid stupid /tmp/config.yaml $txnumber
+            #start tape for performance testing
+            docker run --name tape --network minifab -v $PWD:/tmp  tape tape /tmp/config.yaml $txnumber
             #echo "libgcc-4.8.5-4.h5.x86_64.rpm" | grep -Eo "[0-9]+\.[0-9]+.*x86_64"
-            export tps=$(docker logs stupid --tail 1| cut -d ":" -f 4)
+            export tps=$(docker logs tape --tail 1| cut -d ":" -f 4)
             echo -e "$chaincode\t|$BatchTimeout\t|$MaxMessageCount\t|$AbsoluteMaxBytes\t|$PreferredMaxBytes\t|$tps\t|\n" >> rs.out
             #clean up network by minifab
             ./minifab cleanup
@@ -336,7 +336,7 @@ do
         done
     done
 done
-cat rs.outs
+cat rs.out
 ```
 
 output sample:
