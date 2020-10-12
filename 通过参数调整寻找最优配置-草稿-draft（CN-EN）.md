@@ -4,7 +4,7 @@
 
 # 概要 Overview
 
-我们使用基于ansible的minifabric来实现fabric网络在多主机上的部署， 并通过stupid工具进行压力测试。
+我们使用基于ansible的minifabric来实现fabric网络在多主机上的部署， 并通过tape工具进行压力测试。
 我们每次都会部署基于同样背书策略，msp以及合约的网络，唯一不同的就是出块的参数。
 
 ```
@@ -23,7 +23,7 @@ PreferredMaxBytes:
 
 Sam's [minifabric](https://github.com/SamYuan1990/minifabric/tree/ToolSample) fork
 
-Sam's [stupid](https://github.com/SamYuan1990/stupid/tree/docker) fork
+[tape](https://github.com/guoger/tape)
 
 [shell](https://github.com/SamYuan1990/minifabric/blob/ToolSample/ci.sh)
 
@@ -76,9 +76,12 @@ ci.sh
 set -ex
 
 #build script if your needed, please build muanually
+DIR=$PWD
 docker build -t hfrd/minifab:latest .
-git clone https://github.com/SamYuan1990/stupid.git && cd stupid && git checkout docker
-docker build -t stupid:latest . && cd ..
+git clone git@github.com:guoger/tape.git && cd tape
+docker build -t tape:latest . 
+cd $DIR
+ls -al
 
 echo -e "Chaincode\t|BatchTimeout\t|MaxMessageCount\t|AbsoluteMaxBytes\t|PreferredMaxBytes\t|TPS\t|\n" >> rs.out
 txnumber=$1
@@ -241,7 +244,7 @@ PreferredMaxBytes:
 
 Sam's [minifabric](https://github.com/SamYuan1990/minifabric/tree/ToolSample) fork
 
-Sam's [stupid](https://github.com/SamYuan1990/stupid/tree/docker) fork
+[tape](https://github.com/guoger/tape)
 
 [shell](https://github.com/SamYuan1990/minifabric/blob/ToolSample/ci.sh)
 
@@ -294,9 +297,12 @@ ci.sh
 set -ex
 
 #build script if your needed, please build muanually
+DIR=$PWD
 docker build -t hfrd/minifab:latest .
-git clone https://github.com/SamYuan1990/stupid.git && cd stupid && git checkout docker
-docker build -t stupid:latest . && cd ..
+git clone git@github.com:guoger/tape.git && cd tape
+docker build -t tape:latest . 
+cd $DIR
+ls -al
 
 echo -e "Chaincode\t|BatchTimeout\t|MaxMessageCount\t|AbsoluteMaxBytes\t|PreferredMaxBytes\t|TPS\t|\n" >> rs.out
 txnumber=$1
@@ -330,7 +336,7 @@ do
         done
     done
 done
-cat rs.out
+cat rs.outs
 ```
 
 output sample:
