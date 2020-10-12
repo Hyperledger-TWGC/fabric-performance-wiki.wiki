@@ -225,7 +225,7 @@ A way to auto start/stop a specific Fabric network including msp, chaincode and 
 
 # Overview
 
-We use minifabric to deploy and redeploy fabric network on multiple VMs and use stupid tool for performance testing.
+We use minifabric to deploy and redeploy fabric network on multiple VMs and use tape tool for performance testing.
 For each turns of test, we will deploy a network within sample endorsement policy, msp, and chaincode. The different between each turn is the envelop logic, as
 
 ```
